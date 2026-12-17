@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14 — Eprog TA HS 2026</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .code-block { position: relative; }
+  .code-block pre {
+    background: #f5f5f5;
+    padding: 1em;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="../index.html">&larr; Back to overview</a>
+  <h1>Week 14</h1>
+  <p class="subtitle">Kahoot and Exam Prep</p>
+</header>
+
+<main>
+
+<section>
+  <h2>Slides</h2>
+  <p><a href="week-14-Slides.pdf">Slides (pdf)</a></p>
+  <p><a href="https://eprog23.wixstudio.com/hs23"> Gohar's Website (Extra Material)</a></p>
+  <p><a href="https://create.kahoot.it/share/christmas-kahoot-hs26/d8abaa9f-04a2-40fa-a6b3-1b19226331a9"> Christmas Kahoot </a></p>
+  
+</section>
+
+<section>
+  <h2>Gradle Setup</h2>
+  <p>If JUnit doesn't work, replace the contents of <code>build.gradle.kts</code> in the project root with the following. Then reload the Gradle project (in IntelliJ: click the elephant icon "Load Gradle Changes").</p>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>plugins {
+    id("java")
+    id("application")
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="back" href="../index.html">&larr; Back to overview</a>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const code = btn.nextElementSibling.innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = "Copy", 1500);
+  });
+}
+</script>
+
+</body>
+</html>
